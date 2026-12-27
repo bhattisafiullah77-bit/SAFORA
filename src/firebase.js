@@ -3,21 +3,18 @@ import { getAuth } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
 import { getStorage } from 'firebase/storage'
 
-// Add your Firebase web-app settings here after creating a Firebase project.
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAy8PWp6NMMGxzZ-No-19c1DK_Xqk2TYO4",
+  authDomain: "safora-50b6b.firebaseapp.com",
+  projectId: "safora-50b6b",
+  storageBucket: "safora-50b6b.firebasestorage.app",
+  messagingSenderId: "466258675483",
+  appId: "1:466258675483:web:90938ebec41e001b28f5be"
 }
 
-const configured = !Object.values(firebaseConfig).some(v => String(v).startsWith('YOUR_'))
-let app = null
-if (configured) app = initializeApp(firebaseConfig)
+const app = initializeApp(firebaseConfig)
 
-export const firebaseReady = Boolean(app)
-export const auth = app ? getAuth(app) : null
-export const db = app ? getFirestore(app) : null
-export const storage = app ? getStorage(app) : null
+export const firebaseReady = true
+export const auth = getAuth(app)
+export const db = getFirestore(app)
+export const storage = getStorage(app)
